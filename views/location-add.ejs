@@ -1,0 +1,71 @@
+<%# location-add.ejs
+
+ author:  justin rybacki
+ description:   form to add new food location
+ 12/9/2025
+
+%>
+
+<%- include('partials/header') %>
+
+<main>
+    <section>
+        <h2>Add New Location</h2>
+        
+        <%# This is not the prettiest error handling, but it gets the job done :/ %>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="error-message">
+                    <p><strong>&#9888; <%= error %></strong></p>
+                </div>
+            <% } %>
+
+        <form method="POST" action="/locations/add" class="location-form">
+            <div class="form-group">
+                <label for="Name">Name: </label>
+                <input type="text" id="Name" name="Name" value="<%= typeof formData !== 'undefined' ? formData.Name || '' : '' %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="Street Address">Street Address: </label>
+                <input type="text" id="Street Address" name="Street Address" value="<%= typeof formData !== 'undefined' ? formData['Street Address'] || '' : '' %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="City">City:</label>
+                <input type="text" id="City" name="City" value="<%= typeof formData !== 'undefined' ? formData. City || '' : '' %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="State">State:</label>
+                <select id="State" name="State" required>
+                    <option value="">-- select state --</option>
+                    <option value="OR" <%= typeof formData !== 'undefined' && formData.State === 'OR' ? 'selected' : '' %>>OR</option>
+                    <option value="WA" <%= typeof formData !== 'undefined' && formData.State === 'WA' ? 'selected' : '' %>>WA</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="ZIP">ZIP Code:</label>
+                <input type="number" id="ZIP" name="ZIP" value="<%= typeof formData !== 'undefined' ? formData.ZIP || '' : '' %>" min="10000" max="99999" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="Hours">Hours:</label>
+                <input type="text" id="Hours" name="Hours" value="<%= typeof formData !== 'undefined' ? formData. Hours || '' : '' %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="Description">Description:</label>
+                <textarea id="Description" name="Description" rows="4" required><%= typeof formData !== 'undefined' ? formData. Description || '' : '' %></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="button">add location</button>
+                <a href="/locations" class="button">cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

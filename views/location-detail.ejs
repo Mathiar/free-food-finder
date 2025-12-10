@@ -1,0 +1,32 @@
+<%# location-detail.ejs
+
+ author:   justin rybacki
+ description:  displays single location details with google maps link
+ 12/9/2025
+
+%>
+
+<%- include('partials/header') %>
+
+<main>
+    <section>
+        <h2><%= location.Name %></h2>
+        
+        <div class="location-details">
+            <p><strong>Address:</strong> <%= location['Street Address'] %>, <%= location.City %>, <%= location.State %> <%= location.ZIP %></p>
+            <p><strong>Hours: </strong> <%= location.Hours %></p>
+            <p><strong>Description:</strong> <%= location.Description %></p>
+            <p>
+                <a href="<%= mapsUrl %>" target="_blank" class="button directions">get directions on google maps</a>
+            </p>
+            
+            <div class="actions">
+                <a href="/locations" class="button">back to all locations</a>
+                <a href="/locations/edit/<%= location._id %>" class="button edit" title="edit">&#9998; edit</a>
+                <a href="/locations/delete/<%= location._id %>" class="button delete" title="delete">&#128465; delete</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

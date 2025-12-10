@@ -1,0 +1,33 @@
+<%# header.ejs
+
+ author:  justin rybacki
+ description:  reusable header partial with navigation
+ 12/9/2025
+
+%>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="justin rybacki">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Carter+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container jagged-bottom">
+    <header>
+        <h1 class="app-title"><a href="/">Free Food Finder</a></h1>
+        <p class="tagline">free meals for SNAP recipients in portland area</p>        
+        <nav class="blend">
+            <ul>
+                <li><a href="/">home</a></li>
+                <li><a href="/locations">all locations</a></li>
+                <li><a href="/locations/add">add location</a></li>
+            </ul>
+        </nav>
+    </header>
+    </div>

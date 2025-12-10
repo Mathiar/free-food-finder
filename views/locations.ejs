@@ -1,0 +1,66 @@
+<%# locations.ejs
+
+ author:  justin rybacki
+ description:  displays all food locations with filter and action buttons
+ 12/9/2025
+
+%>
+
+<%- include('partials/header') %>
+
+<main>
+    <section>
+        <h2>All Locations</h2>
+        
+<!-- filter form -->
+<form method="GET" action="/locations" class="filter-form">
+    <div class="filter-group">
+        <label for="zip">filter by zip code:</label>
+        <input type="text" id="zip" name="zip" value="<%= filterZip %>" placeholder="enter zip code">
+    </div>
+    
+    <div class="filter-group">
+        <label for="search">search descriptions:</label>
+        <input type="text" id="search" name="search" value="<%= filterSearch %>" placeholder="e.g., burrito, kids, vegan">
+    </div>
+    
+    <button type="submit">apply filters</button>
+    <% if (filterZip || filterSearch) { %>
+        <a href="/locations" class="button">clear all filters</a>
+    <% } %>
+</form>
+        
+        <!-- locations count -->
+        <p><strong><%= locations.length %> location(s) found</strong></p>
+        
+        <!-- locations list -->
+        <% if (locations.length === 0) { %>
+            <p>no locations found matching your filter</p>
+        <% } else { %>
+            <div class="locations-grid">
+                <% locations.forEach(location => { %>
+                    <article class="location-card">
+                    <h3><%= location.Name %></h3>
+                    <p><strong>address:</strong> <%= location['Street Address'] %>, <%= location.City %>, <%= location.State %> <%= location.ZIP %></p>
+                    <p><strong>hours:</strong> <%= location.Hours %></p>
+                    <p><%= location.Description %></p>
+                        
+                        <div class="actions">
+                            <a href="/locations/<%= location._id %>" class="button">view details</a>
+                            <% 
+                                // build google maps url
+                                const address = `${location.Name}, ${location['Street Address']}, ${location.City}, ${location.State} ${location.ZIP}`;
+                                const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+                            %>
+                            <a href="<%= mapsUrl %>" target="_blank" class="button directions">get directions</a>
+                            <a href="/locations/edit/<%= location._id %>" class="button edit" title="edit">&#9998;</a>
+                            <a href="/locations/delete/<%= location._id %>" class="button delete" title="delete">&#128465;</a>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

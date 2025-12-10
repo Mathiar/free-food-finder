@@ -1,0 +1,29 @@
+<%# index.ejs
+
+ author:  justin rybacki
+ description:  homepage for free food finder app
+ 12/9/2025
+
+%>
+
+<%- include('partials/header') %>
+
+<main>
+    <section>
+      <div class="home-intro">
+        <h2>Welcome to Free Food Finder</h2>
+            <p>This app helps SNAP recipients find free meals in the Portland, OR and Vancouver, WA areas.</p>
+            <p>Browse our list of restaurants and organizations offering free ready-to-eat meals.</p>
+            <p><a href="/locations" class="button">view all locations</a></p>
+      </div>
+        <div class="history">
+            <h3>Background & History</h3>
+                <p>When SNAP was shut down in November 2025 I found myself without food benefits, along with many other students and vulnerable human beings.</p>
+                <p>Food pantries had very limited hours, and the lines were often very long. Not everyone has access to a kitchen to cook, or might have dietary challenges that food pantries cannot assist with. A lot of people needed a meal ready to eat <strong>right away.</strong></p>
+                <p>I created a simple Google Map with a list of restaurants offering free meals, sourced from social media, news articles, social workers and case managers.</p>
+                <p>This is my take on re-creating that list while showcasing what I've learned in my Full Stack Web Development class in Fall 2025.</p>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>
