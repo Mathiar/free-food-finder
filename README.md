@@ -1,5 +1,9 @@
 # Free Food Finder
 
+## Live Demo
+
+**[View Live Application](https://free-food-finder.onrender.com/)**
+
 ## Project Description
 
 Free Food Finder is a full-stack web application that helps students and community members locate free meal opportunities in the Portland/Vancouver metro area. Users can browse locations, search by ZIP code, filter by keywords in descriptions (like "kids" or "burrito"), and get directions via Google Maps.
