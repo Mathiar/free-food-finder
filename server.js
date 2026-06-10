@@ -39,6 +39,13 @@ app.get('/', (req, res) => {
     });
 });
 
+// map view route
+app.get('/map', (req, res) => {
+    res.render('map', {
+        pageTitle: 'Free Food Finder – Map View'
+    }); 
+});
+
 // 404 handler
 app.use((req, res) => {
     res.status(404).send(`
